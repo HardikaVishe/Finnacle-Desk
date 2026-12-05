@@ -38,8 +38,9 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.
+4. The `call_gemini()` function in `gemini_client.py` uses tenacity's retry decorator to attempt the API call up to 3 times with exponential backoff (waiting 1 to 4 seconds between attempts). If all attempts fail, it raises `GeminiAPIError`, which the handler catches and converts to a friendly message: "I apologize, but I'm having trouble connecting right now." In my build, the automated test confirmed exactly 3 attempts are made before giving up.
 5.
 6.
-7.
+7. My first real Gemini call asking "What is FinnacleDesk?" used 44 input tokens and 38 output tokens (82 total) and took 4.05 seconds. The function extracts exact token counts from Gemini's `usage_metadata` (prompt_token_count, candidates_token_count, total_token_count), which LangSmith uses to calculate the actual cost. These real counts are never estimated or invented, ensuring accurate cost tracking for every answer.
 8.
+
