@@ -35,12 +35,12 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
+1. A simple chatbot that answers employee's finance questions 
+2. Every ans lists something like FIN-001 etc . We click this ID and then read the original text and then verify it . 
 3.
-4. The `call_gemini()` function in `gemini_client.py` uses tenacity's retry decorator to attempt the API call up to 3 times with exponential backoff (waiting 1 to 4 seconds between attempts). If all attempts fail, it raises `GeminiAPIError`, which the handler catches and converts to a friendly message: "I apologize, but I'm having trouble connecting right now." In my build, the automated test confirmed exactly 3 attempts are made before giving up.
+4. It retries 3 times with exponential backoff . And if all the retries fail , it gives a friendly reply .
 5.
-6.
-7. My first real Gemini call asking "What is FinnacleDesk?" used 44 input tokens and 38 output tokens (82 total) and took 4.05 seconds. The function extracts exact token counts from Gemini's `usage_metadata` (prompt_token_count, candidates_token_count, total_token_count), which LangSmith uses to calculate the actual cost. These real counts are never estimated or invented, ensuring accurate cost tracking for every answer.
+6.Cosine similarity because it measures the angle between vectors to find similar meanings . 
+7.
 8.
 
