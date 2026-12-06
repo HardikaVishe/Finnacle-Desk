@@ -67,7 +67,38 @@ def search(question: str) -> List[dict]:
     with rule_id, title, text and source (from the passage's metadata), and score: how close it is,
     from 0 to 1, which is 1 minus the cosine distance Chroma returns.
     """
-    raise NotImplementedError("Module 2: fill in search()")
+    # Convert question to vector
+    query_vector = embed_question(question)
+    
+    # Open the Chroma collection
+    collection = open_collection()
+    
+    # Query for the TOP_K closest passages
+    results = collection.query(
+        query_embeddings=[query_vector],
+        n_results=TOP_K
+    )
+    
+    # Extract the results (Chroma returns lists of lists)
+    ids = results['ids'][0]
+    metadatas = results['metadatas'][0]
+    distances = results['distances'][0]
+    
+    # Build the list of passage dicts
+    passages = []
+    for rule_id, metadata, distance in zip(ids, metadatas, distances):
+        # Convert distance to score: 1 - distance, clamped to [0, 1]
+        score = max(0.0, min(1.0, 1.0 - distance))
+        
+        passages.append({
+            "rule_id": metadata["rule_id"],
+            "title": metadata["title"],
+            "text": metadata["text"],
+            "source": metadata["source"],
+            "score": score
+        })
+    
+    return passages
 
 
 def found_rule_ids(reply: str, passages: List[dict]) -> List[str]:
@@ -76,4 +107,19 @@ def found_rule_ids(reply: str, passages: List[dict]) -> List[str]:
     A rule ID the search didn't find (for example a made-up FIN-099) is never in the list, so the desk
     never shows it as a source.
     """
-    raise NotImplementedError("Module 2: fill in found_rule_ids()")
+    # Extract all rule IDs from the reply
+    ids_in_reply = RULE_ID.findall(reply)
+    
+    # Build a set of lowercase rule IDs from the search results for case-insensitive matching
+    found_ids_lower = {p["rule_id"].lower() for p in passages}
+    
+    # Keep only IDs that are in the search results, deduplicated, in reply order
+    result = []
+    for rule_id in ids_in_reply:
+        # Check if this ID was found by the search (case-insensitive)
+        if rule_id.lower() in found_ids_lower:
+            # Add it only if not already in result (deduplication)
+            if rule_id not in result:
+                result.append(rule_id)
+    
+    return result
