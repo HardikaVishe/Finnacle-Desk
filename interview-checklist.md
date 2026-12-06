@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. A simple chatbot that answers employee's finance questions 
+1. A simple chatbot that answers employee's finance questions . The tool get_my_expense_claims helps an employee to see their own expense claims . It does not show any other employee's information .
 2. Every ans lists something like FIN-001 etc . We click this ID and then read the original text and then verify it . 
-3.
+3. The agent will not share other's information to someone . It will be kept private . Like if E017 asks about the claims , the agent will show only the expenses claimed for E017.
 4. It retries 3 times with exponential backoff . And if all the retries fail , it gives a friendly reply .
-5.
+5. The private msgs and information are kept in the .env file and not extracted from the code . 
 6.Cosine similarity because it measures the angle between vectors to find similar meanings . 
 7.
 8.
